@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% if site.description %}<p class="site-intro">{{ site.description }}</p>{% endif %}
+{{ content }}
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="year-group">
+  <h2 class="year">{{ year.name }}</h2>
+  <ul class="post-list">
+    {% for post in year.items %}
+    <li class="post-item">
+      <a class="post-link" href="{{ post.url | relative_url }}">
+        <span class="post-item-title">{{ post.title | escape }}</span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+      </a>
+      {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 140 %}
+      {% if summary != '' %}<p class="post-summary">{{ summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p class="empty">아직 글이 없습니다.</p>
+{% endfor %}

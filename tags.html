@@ -1,0 +1,28 @@
+---
+layout: page
+title: 태그
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+{% if tags.size == 0 %}
+<p class="empty">아직 태그가 없습니다.</p>
+{% else %}
+<ul class="tag-list tag-cloud">
+  {% for tag in tags %}<li><a class="tag" href="#{{ tag[0] | slugify }}">#{{ tag[0] }} <small>{{ tag[1].size }}</small></a></li>{% endfor %}
+</ul>
+{% for tag in tags %}
+<section class="tag-section" id="{{ tag[0] | slugify }}">
+  <h2>#{{ tag[0] }}</h2>
+  <ul class="post-list compact">
+    {% for post in tag[1] %}
+    <li class="post-item">
+      <a class="post-link" href="{{ post.url | relative_url }}">
+        <span class="post-item-title">{{ post.title | escape }}</span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endif %}

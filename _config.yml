@@ -1,0 +1,38 @@
+# 사이트 기본 정보
+title: samiblog
+description: samiblog의 블로그
+url: "https://samiblog.cloud"
+baseurl: ""
+lang: ko_KR
+timezone: Asia/Seoul
+author:
+  name: samiblog
+github_username: samiblog
+
+# 글 주소: /2026/12/11/파일이름/
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

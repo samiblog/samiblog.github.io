@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko_KR' | replace: '_', '-' }}">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    {% include header.html %}
+    <main class="container" id="main">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+  </body>
+</html>
