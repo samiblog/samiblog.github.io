@@ -39,3 +39,11 @@
 | `CNAME` | 연결한 도메인 (`samiblog.cloud`) — 지우면 도메인 연결이 풀립니다 |
 
 RSS 피드는 `/feed.xml`, 사이트맵은 `/sitemap.xml` 에 자동으로 만들어집니다.
+
+## Lectern 메뉴 (`/lectern/`)
+
+`/lectern/` 은 이 저장소가 아니라 [samiblog/lectern](https://github.com/samiblog/lectern) 저장소의 GitHub Pages 입니다. 이 블로그가 `samiblog.cloud` 도메인을 쓰기 때문에 그 저장소의 페이지가 `samiblog.cloud/lectern/` 에서 열립니다.
+
+- lectern 에서 릴리스를 발행하면 `.github/workflows/pages.yml` 이 최신 설치 파일과 릴리스 노트로 페이지를 다시 만듭니다.
+- 페이지 틀은 lectern 저장소의 `.github/pages/index.html` 입니다. 이 블로그의 `assets/css/style.css` 를 같이 쓰므로, 메뉴를 바꾸면 그 틀의 메뉴도 같이 바꿔 주세요.
+- 이 저장소에 `lectern/` 폴더를 만들지 마세요 (주소가 겹칩니다).
