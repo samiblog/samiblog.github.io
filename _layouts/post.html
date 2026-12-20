@@ -1,8 +1,10 @@
 ---
 layout: default
 ---
+{%- comment -%} 분야가 없는 글(공지)은 where 에 빈 값을 주면 목록 전체가 돌아오므로 먼저 거릅니다 {%- endcomment -%}
 {%- assign section_id = page.categories.first -%}
-{%- assign section = site.data.sections | where: "id", section_id | first -%}
+{%- assign section = nil -%}
+{%- if section_id %}{% assign section = site.data.sections | where: "id", section_id | first %}{% endif -%}
 <article class="post">
   <header class="post-header">
     {%- if section %}
