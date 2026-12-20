@@ -4,12 +4,12 @@
 
 ## 메뉴와 분야
 
-메뉴는 홈 · 경제분석 · 경제학설사 · AI 증강 리서치 · Lectern · 소개입니다. 분야는 글을 넣는 폴더로 정해지고, 분야의 이름·주소·한 줄 설명은 `_data/sections.yml` 한 곳에 있습니다. 메뉴, 첫 화면의 분야 목록, 글 머리의 분야 표시가 모두 이 파일을 씁니다.
+메뉴는 홈 · 경제분석 · 경제이론역사 · AI 증강 리서치 · Lectern · 소개입니다. 분야는 글을 넣는 폴더로 정해지고, 분야의 이름·주소·한 줄 설명은 `_data/sections.yml` 한 곳에 있습니다. 메뉴, 첫 화면의 분야 목록, 글 머리의 분야 표시가 모두 이 파일을 씁니다.
 
 | 분야 | 글을 넣는 폴더 | 글 주소 | 분야 첫 화면 |
 |---|---|---|---|
 | 경제분석 (Dynamic Reports) | `economy/_posts/` | `/economy/2027/01/파일이름/` | `/economy/` |
-| 경제학설사 | `thought/_posts/` | `/thought/파일이름/` | `/thought/` (연재별로 묶음) |
+| 경제이론역사 | `thought/_posts/` | `/thought/파일이름/` | `/thought/` (연재별로 묶음) |
 | AI 증강 리서치 | `research/_posts/` | `/research/파일이름/` | `/research/` |
 | Lectern | `lectern-notes/_posts/` | `/lectern-notes/파일이름/` | `/lectern-notes/` |
 | 공지 | `_posts/` | `/2026/12/11/파일이름/` | — |
@@ -32,8 +32,8 @@
    tags: [경제, 물가]
    description: "목록과 검색 결과에 보일 한두 문장 요약"
    kind: 월간 흐름        # 경제분석만: 월간 흐름 · 이슈 리포트 · 전망 점검
-   series: 고전학파       # 경제학설사 연재: 연재 이름
-   order: 1               # 경제학설사 연재: 연재 안의 차례
+   series: 고전학파       # 경제이론역사 연재: 연재 이름
+   order: 1               # 경제이론역사 연재: 연재 안의 차례
    ---
    ```
 

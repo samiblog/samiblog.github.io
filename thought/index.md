@@ -1,7 +1,7 @@
 ---
 layout: section
 section: thought
-title: 경제학설사
+title: 경제이론역사
 permalink: /thought/
 list: series
 description: "학파와 사상가를 따라가며, 그 생각이 오늘의 경제에서 무엇을 읽게 해 주는지까지 가는 연재."
