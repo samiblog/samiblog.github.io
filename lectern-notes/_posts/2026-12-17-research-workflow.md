@@ -3,6 +3,7 @@ title: "Lectern 으로 리서치하기 — 질문부터 결과물까지"
 date: 2026-12-17 06:45:00 +0900
 tags: [Lectern, 리서치]
 description: "리서치 지도, 근거함, 물음, 근거 층, 숫자 대조, 확인 — Lectern 의 리서치 기능들이 질문부터 결과물까지 무엇을 주고받는지 정리했습니다. 질문은 도중에 바꿀 수 있습니다."
+redirect_from: /2026/12/17/lectern-research-workflow/
 ---
 
 [Lectern](/lectern/) 은 AI 도구(Claude Code 등)와 함께 Markdown 으로 리서치하는 Windows 앱입니다. 리서치를 돕는 기능이 여럿인데, 기능을 하나씩 보면 잘 보이지 않는 것이 기능 사이의 연결입니다. 이 글은 질문 하나를 세워 결과물로 내기까지 기능들이 무엇을 주고받는지 따라갑니다.

@@ -236,11 +236,184 @@ pre {
   .highlight .na, .highlight .nt { color: #8cb8f5; }
 }
 
+/* 첫 화면 — 분야 목록 */
+.section-cards {
+  list-style: none;
+  margin: 0 0 44px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.section-cards a {
+  display: block;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+}
+.section-cards a:hover { border-color: var(--accent); text-decoration: none; }
+.section-cards strong { display: block; font-size: 16px; margin-bottom: 2px; }
+.section-cards a:hover strong { color: var(--accent); }
+.section-cards span { display: block; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.list-heading { font-size: 20px; margin: 0 0 12px; letter-spacing: -0.01em; }
+
+/* 글 목록의 분야·연재·갈래 표시 */
+.post-item-head { display: block; }
+.post-item-label {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
+/* 분야 첫 화면 */
+.section-header { margin-bottom: 20px; }
+.section-tagline { color: var(--muted); margin: 0; }
+.section-intro { margin-bottom: 40px; }
+.section-feed { margin-top: 40px; font-size: 14px; }
+.section-feed a { color: var(--muted); }
+
+/* 글 머리의 분야 표시 */
+.post-kicker { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.post-kicker a { font-weight: 600; }
+.post-kicker .dot { margin: 0 6px; }
+
+/* Lectern 문서 — 맨 앞의 '# 제목' 은 머리말 제목과 겹치므로 숨깁니다 */
+.post-content > h1:first-child { display: none; }
+
+/* 강조글 > [!NOTE] — 종류는 색으로 */
+.post-content blockquote.callout {
+  --callout: #257de0;
+  color: var(--text);
+  border-left: 3px solid var(--callout);
+  background: color-mix(in srgb, var(--callout) 8%, var(--bg));
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+}
+.post-content blockquote.callout-tip { --callout: #008a17; }
+.post-content blockquote.callout-important { --callout: #6a4ce2; }
+.post-content blockquote.callout-warning { --callout: #c98a00; }
+.post-content blockquote.callout-caution { --callout: #dc3c3d; }
+
+/* 박스글 <!-- box --> */
+.post-content aside.box {
+  margin: 0 0 24px;
+  padding: 0 18px 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.post-content aside.box > .box-title {
+  margin: 0 -18px 16px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+}
+
+/* 캡션은 위·가운데, 주·자료는 아래·왼쪽 */
+.post-content p.caption {
+  margin: 28px 0 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  scroll-margin-top: 24px;
+}
+.post-content p.fig-note {
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.post-content p.fig-note + p.fig-note { margin-top: -18px; }
+.post-content p.lec-image { text-align: center; }
+.post-content td.num, .post-content th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.post-content [id^="박스-"] { scroll-margin-top: 24px; }
+
+/* 차트·도해 */
+.post-content figure.lec-figure { margin: 0 0 20px; }
+.lec-render { width: 100%; min-height: 40px; }
+.lec-render svg { max-width: 100%; height: auto; }
+.lec-diagram .lec-render { text-align: center; }
+.lec-error { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.lec-data { margin-top: 6px; font-size: 13px; }
+.lec-data summary { color: var(--muted); cursor: pointer; }
+.lec-data table { margin-top: 8px; font-size: 13px; max-height: 320px; }
+.lec-math { overflow-x: auto; margin: 0 0 20px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* 도해의 강조 — :::key · :::warn · :::muted (Mermaid), class="key" (Graphviz) */
+.lec-diagram svg .node.key rect, .lec-diagram svg .node.key polygon,
+.lec-diagram svg .node.key circle, .lec-diagram svg .node.key path,
+.lec-diagram svg .node.key ellipse {
+  fill: var(--accent-soft) !important;
+  stroke: var(--accent) !important;
+  stroke-width: 1.5px !important;
+}
+.lec-diagram svg .node.warn rect, .lec-diagram svg .node.warn polygon,
+.lec-diagram svg .node.warn circle, .lec-diagram svg .node.warn path,
+.lec-diagram svg .node.warn ellipse {
+  fill: color-mix(in srgb, #dc3c3d 12%, var(--bg)) !important;
+  stroke: #dc3c3d !important;
+}
+.lec-diagram svg .node.muted { opacity: 0.5; }
+
+/* Graphviz — 화면 색을 따르게 */
+.lec-dot svg .graph > polygon { fill: transparent; stroke: none; }
+.lec-dot svg text { fill: var(--text); }
+.lec-dot svg .node polygon, .lec-dot svg .node ellipse, .lec-dot svg .node path {
+  fill: var(--surface);
+  stroke: var(--muted);
+}
+.lec-dot svg .edge path { stroke: var(--muted); }
+.lec-dot svg .edge polygon { fill: var(--muted); stroke: var(--muted); }
+.lec-dot svg .cluster polygon { fill: transparent; stroke: var(--border); }
+
+/* 목차 [목차] */
+.lec-toc { margin: 0 0 24px; padding: 12px 18px; border: 1px solid var(--border); border-radius: 10px; }
+.lec-toc ul { list-style: none; margin: 0; padding: 0; }
+.lec-toc li { margin: 0; font-size: 15px; }
+.lec-toc li.sub { padding-left: 1.2em; font-size: 14px; }
+
+/* 형광펜 <mark> */
+.post-content mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 2px; }
+.post-content mark.green { background: #d6f2d0; }
+.post-content mark.pink { background: #fbd9e5; }
+.post-content mark.blue { background: #d5e6fb; }
+
+@media (prefers-color-scheme: dark) {
+  .post-content blockquote.callout { --callout: #338ced; }
+  .post-content blockquote.callout-tip { --callout: #0aac23; }
+  .post-content blockquote.callout-important { --callout: #9887ef; }
+  .post-content blockquote.callout-warning { --callout: #d28e05; }
+  .post-content blockquote.callout-caution { --callout: #eb6263; }
+  .post-content mark { background: #5c5222; }
+  .post-content mark.green { background: #24452a; }
+  .post-content mark.pink { background: #55293a; }
+  .post-content mark.blue { background: #22395a; }
+}
+
+@media (max-width: 720px) {
+  .header-inner { flex-wrap: wrap; height: auto; padding-top: 14px; padding-bottom: 10px; gap: 6px 16px; }
+  .site-nav {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+}
+
 @media (max-width: 560px) {
   body { font-size: 16px; }
   main.container { padding-top: 28px; }
   .post-title, .page-title { font-size: 26px; }
   .post-content h2 { font-size: 21px; }
   .post-link { flex-direction: column; gap: 2px; }
-  .site-nav { gap: 14px; }
+  .site-nav { gap: 16px; }
+  .section-cards { grid-template-columns: 1fr; }
 }

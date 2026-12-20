@@ -3,21 +3,21 @@ layout: default
 ---
 {% if site.description %}<p class="site-intro">{{ site.description }}</p>{% endif %}
 {{ content }}
+<ul class="section-cards" aria-label="분야">
+  {%- for s in site.data.sections %}
+  <li><a href="{{ s.url | relative_url }}"><strong>{{ s.title }}</strong><span>{{ s.summary }}</span></a></li>
+  {%- endfor %}
+</ul>
+
+<h2 class="list-heading">최근 글</h2>
 {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in years %}
 <section class="year-group">
-  <h2 class="year">{{ year.name }}</h2>
+  <h3 class="year">{{ year.name }}</h3>
   <ul class="post-list">
-    {% for post in year.items %}
-    <li class="post-item">
-      <a class="post-link" href="{{ post.url | relative_url }}">
-        <span class="post-item-title">{{ post.title | escape }}</span>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
-      </a>
-      {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 140 %}
-      {% if summary != '' %}<p class="post-summary">{{ summary }}</p>{% endif %}
-    </li>
-    {% endfor %}
+    {%- for post in year.items %}
+    {% include post-item.html post=post show_section=true %}
+    {%- endfor %}
   </ul>
 </section>
 {% else %}

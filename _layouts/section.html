@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- comment -%}
+  분야 첫 화면. 머리말의 section 은 _data/sections.yml 의 id.
+  list: series 이면 연재별로 묶고 연재 안은 order 순서로, 아니면 해마다 최신 글부터.
+{%- endcomment -%}
+{%- assign section = site.data.sections | where: "id", page.section | first -%}
+{%- assign posts = site.categories[page.section] -%}
+<article class="page section-page">
+  <header class="section-header">
+    <h1 class="page-title">{{ section.title | default: page.title }}</h1>
+    {% if section.tagline %}<p class="section-tagline">{{ section.tagline }}</p>{% endif %}
+  </header>
+
+  <div class="post-content section-intro">
+    {{ content }}
+  </div>
+
+  {% if posts and posts.size > 0 %}
+    {% if page.list == "series" %}
+      {% assign groups = posts | group_by: "series" %}
+      {% for group in groups %}
+      <section class="year-group">
+        <h2 class="year">{% if group.name == "" %}그 밖의 글{% else %}{{ group.name }}{% endif %}</h2>
+        {% assign items = group.items | sort: "order", "last" %}
+        <ul class="post-list">
+          {%- for post in items %}
+          {% include post-item.html post=post date_format="%Y.%m.%d" %}
+          {%- endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    {% else %}
+      {% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+      {% for year in years %}
+      <section class="year-group">
+        <h2 class="year">{{ year.name }}</h2>
+        <ul class="post-list">
+          {%- for post in year.items %}
+          {% include post-item.html post=post %}
+          {%- endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    {% endif %}
+  {% else %}
+  <p class="empty">첫 글을 준비하고 있습니다.</p>
+  {% endif %}
+
+  <p class="section-feed"><a href="{{ '/feed/' | append: page.section | append: '.xml' | relative_url }}">이 분야의 RSS</a></p>
+</article>

@@ -1,8 +1,17 @@
 ---
 layout: default
 ---
+{%- assign section_id = page.categories.first -%}
+{%- assign section = site.data.sections | where: "id", section_id | first -%}
 <article class="post">
   <header class="post-header">
+    {%- if section %}
+    <p class="post-kicker">
+      <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+      {%- if page.series %}<span class="dot">·</span>{{ page.series }}{% if page.order %} {{ page.order }}{% endif %}{% endif -%}
+      {%- if page.kind %}<span class="dot">·</span>{{ page.kind }}{% endif %}
+    </p>
+    {%- endif %}
     <h1 class="post-title">{{ page.title | escape }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
@@ -22,13 +31,37 @@ layout: default
     {{ content }}
   </div>
 
-  {% if page.previous or page.next %}
+  {%- comment -%}
+    이전·다음 글 — 연재 글은 연재 안의 차례(order), 분야 글은 그 분야 안의 날짜 순, 공지는 전체 글에서.
+  {%- endcomment -%}
+  {%- assign prev_post = nil -%}
+  {%- assign next_post = nil -%}
+  {%- if section -%}
+    {%- if page.series -%}
+      {%- assign siblings = site.categories[section_id] | where: "series", page.series | sort: "order", "last" -%}
+    {%- else -%}
+      {%- assign siblings = site.categories[section_id] | reverse -%}
+    {%- endif -%}
+    {%- for p in siblings -%}
+      {%- if p.url == page.url -%}
+        {%- assign i_prev = forloop.index0 | minus: 1 -%}
+        {%- assign i_next = forloop.index0 | plus: 1 -%}
+        {%- if forloop.index0 > 0 %}{% assign prev_post = siblings[i_prev] %}{% endif -%}
+        {%- assign next_post = siblings[i_next] -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign prev_post = page.previous -%}
+    {%- assign next_post = page.next -%}
+  {%- endif %}
+
+  {% if prev_post or next_post %}
   <nav class="post-nav" aria-label="이전·다음 글">
-    {% if page.previous %}
-    <a class="prev" href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{{ page.previous.title | escape }}</a>
+    {% if prev_post %}
+    <a class="prev" href="{{ prev_post.url | relative_url }}"><small>이전 글</small>{{ prev_post.title | escape }}</a>
     {% else %}<span></span>{% endif %}
-    {% if page.next %}
-    <a class="next" href="{{ page.next.url | relative_url }}"><small>다음 글</small>{{ page.next.title | escape }}</a>
+    {% if next_post %}
+    <a class="next" href="{{ next_post.url | relative_url }}"><small>다음 글</small>{{ next_post.title | escape }}</a>
     {% endif %}
   </nav>
   {% endif %}

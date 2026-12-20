@@ -1,6 +1,6 @@
 # 사이트 기본 정보
 title: samiblog
-description: samiblog의 블로그
+description: 경제를 흐름으로 읽고, AI 와 함께 리서치하는 방법을 기록합니다.
 url: "https://samiblog.cloud"
 baseurl: ""
 lang: ko_KR
@@ -9,7 +9,8 @@ author:
   name: samiblog
 github_username: samiblog
 
-# 글 주소: /2026/12/11/파일이름/
+# 공지 글(_posts/)의 주소: /2026/12/11/파일이름/
+# 분야 글의 주소는 아래 defaults 에서 분야마다 정합니다.
 permalink: /:year/:month/:day/:title/
 
 markdown: kramdown
@@ -17,18 +18,51 @@ highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  # Lectern 처럼 문단 안에서 바꾼 줄을 화면에서도 바꿉니다.
+  hard_wrap: true
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 
+# 분야별 RSS: /feed/economy.xml 등
+feed:
+  categories:
+    - economy
+    - thought
+    - research
+    - lectern-notes
+
+# 분야는 글이 든 폴더로 정해집니다 (economy/_posts/ 의 글은 경제분석).
+# 분야 이름·주소·설명은 _data/sections.yml 에 있습니다.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: "economy"
+      type: posts
+    values:
+      permalink: /economy/:year/:month/:title/
+  - scope:
+      path: "thought"
+      type: posts
+    values:
+      permalink: /thought/:title/
+  - scope:
+      path: "research"
+      type: posts
+    values:
+      permalink: /research/:title/
+  - scope:
+      path: "lectern-notes"
+      type: posts
+    values:
+      permalink: /lectern-notes/:title/
 
 exclude:
   - README.md

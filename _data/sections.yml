@@ -1,0 +1,28 @@
+# 블로그의 분야. 메뉴, 첫 화면의 분야 목록, 글의 분야 표시가 이 목록을 씁니다.
+# id 는 글이 든 폴더 이름입니다 (economy/_posts/ → economy).
+# menu_url 이 있으면 메뉴는 그 주소로 갑니다 (Lectern 은 내려받기 페이지로).
+
+- id: economy
+  title: 경제분석
+  url: /economy/
+  tagline: Dynamic Reports — 경제를 흐름으로 읽는 정기 리포트
+  summary: 지표와 이슈를 흐름으로 읽는 월간 리포트, 지난 판단을 돌아보는 전망 점검
+
+- id: thought
+  title: 경제학설사
+  url: /thought/
+  tagline: 오늘의 경제를 읽는 눈은 어디서 왔나
+  summary: 학파와 사상가를 따라가며 오늘의 질문과 잇는 연재
+
+- id: research
+  title: AI 증강 리서치
+  url: /research/
+  tagline: AI 와 함께 리서치하되, 이해는 사람이 끝내는 방식
+  summary: 방법과 생각, 그리고 이 블로그의 리포트를 실제로 만든 과정
+
+- id: lectern-notes
+  title: Lectern
+  url: /lectern-notes/
+  menu_url: /lectern/
+  tagline: Lectern 으로 하는 리서치 — 사용 흐름과 활용 기록
+  summary: AI 와 함께 쓰고 읽는 리서치 앱 Lectern 의 사용 흐름과 활용 기록

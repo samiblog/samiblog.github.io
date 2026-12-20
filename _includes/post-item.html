@@ -1,0 +1,22 @@
+{%- comment -%}
+  글 목록의 한 줄.
+  post: 글 · show_section: 분야 이름을 붙일지 · date_format: 날짜 모양 (기본 월.일)
+{%- endcomment -%}
+{%- assign item = include.post -%}
+{%- assign item_section = site.data.sections | where: "id", item.categories.first | first -%}
+{%- assign item_date_format = include.date_format | default: '%m.%d' -%}
+{%- assign item_summary = item.description | default: item.excerpt | strip_html | normalize_whitespace | truncate: 140 -%}
+<li class="post-item">
+  <a class="post-link" href="{{ item.url | relative_url }}">
+    <span class="post-item-head">
+      {%- if include.show_section and item_section %}<span class="post-item-label">{{ item_section.title }}</span>{% endif -%}
+      {%- if item.series %}<span class="post-item-label">{{ item.series }}{% if item.order %} {{ item.order }}{% endif %}</span>{% endif -%}
+      {%- if item.kind %}<span class="post-item-label">{{ item.kind }}</span>{% endif -%}
+      <span class="post-item-title">{{ item.title | escape }}</span>
+    </span>
+    <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: item_date_format }}</time>
+  </a>
+  {%- if item_summary != '' %}
+  <p class="post-summary">{{ item_summary }}</p>
+  {%- endif %}
+</li>

@@ -1,10 +1,13 @@
+{%- assign current_section = page.section | default: page.categories.first -%}
 <header class="site-header">
   <div class="container header-inner">
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav class="site-nav" aria-label="주 메뉴">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글</a>
-      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a>
-      <a href="/lectern/">Lectern</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>홈</a>
+      {%- for s in site.data.sections %}
+      {%- assign href = s.menu_url | default: s.url %}
+      <a href="{{ href | relative_url }}"{% if current_section == s.id %} aria-current="page"{% endif %}>{{ s.title }}</a>
+      {%- endfor %}
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
     </nav>
   </div>
