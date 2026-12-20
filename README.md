@@ -15,7 +15,7 @@
 | 공지 | `_posts/` | `/2026/12/11/파일이름/` | — |
 
 - 메뉴의 Lectern 은 내려받기 페이지(`/lectern/`)로 갑니다. 블로그의 Lectern 글 목록은 `/lectern-notes/` 입니다.
-- 메뉴의 Equion 은 분야가 아닌 도구 페이지(`/equion/`)입니다. 메뉴 링크는 `_includes/header.html` 에 직접 적었습니다.
+- 메뉴의 Equion 은 분야가 아닌 도구 페이지(`/equion/`)로 갑니다. 메뉴 링크는 `_includes/header.html` 에 직접 적었습니다.
 - 분야 첫 화면의 소개 글은 각 폴더의 `index.md` 에 씁니다.
 - 분야마다 RSS 가 따로 있습니다: `/feed/economy.xml`, `/feed/thought.xml`, `/feed/research.xml`, `/feed/lectern-notes.xml`. 전체는 `/feed.xml`.
 
@@ -100,13 +100,13 @@ RSS 피드는 `/feed.xml`, 사이트맵은 `/sitemap.xml` 에 자동으로 만�
 `/lectern/` 은 이 저장소가 아니라 [samiblog/lectern](https://github.com/samiblog/lectern) 저장소의 GitHub Pages 입니다. 이 블로그가 `samiblog.cloud` 도메인을 쓰기 때문에 그 저장소의 페이지가 `samiblog.cloud/lectern/` 에서 열립니다.
 
 - lectern 에서 릴리스를 발행하면 `.github/workflows/pages.yml` 이 최신 설치 파일과 릴리스 노트로 페이지를 다시 만듭니다. 릴리스 없이 다시 만들려면 그 워크플로를 손으로 실행합니다(Actions › Run workflow).
-- 페이지 틀은 lectern 저장소의 `.github/pages/index.html` 입니다. 이 블로그의 `assets/css/style.css` 를 같이 쓰므로, 메뉴(`_data/sections.yml`)를 바꾸면 그 틀의 메뉴도 같이 바꿔 주세요.
+- 페이지 틀은 lectern 저장소의 `.github/pages/index.html` 입니다. 이 블로그의 `assets/css/style.css` 를 같이 쓰므로, 메뉴(`_data/sections.yml` · `_includes/header.html`)를 바꾸면 그 틀의 메뉴도 같이 바꿔 주세요.
 - 이 저장소에 `lectern/` 폴더를 만들지 마세요 (주소가 겹칩니다). 블로그의 Lectern 글이 `lectern-notes/` 에 있는 까닭입니다.
 
 ## Equion 메뉴 (`/equion/`)
 
-`/equion/` 은 이 저장소의 `equion/index.html` 입니다. [samiblog/equion](https://github.com/samiblog/equion) 저장소에는 GitHub Pages 가 없어서, 소개와 내려받기를 이 블로그가 맡습니다.
+`/equion/` 도 Lectern 과 같은 방식입니다. 이 저장소가 아니라 [samiblog/equion](https://github.com/samiblog/equion) 저장소의 GitHub Pages 가 `samiblog.cloud/equion/` 에서 열립니다.
 
-- 새 판이 나오면 페이지의 판 번호·날짜·설치 파일 주소·크기·SHA-256 을 손으로 바꿉니다 (`gh release view vX.Y.Z --repo samiblog/equion` 으로 확인).
-- 페이지 모양은 `assets/css/product.css` 에 있고, Lectern 내려받기 페이지와 같은 짜임입니다. 화면 그림은 `assets/img/equion/` 에 둡니다.
-- 메뉴를 바꾸면 lectern 저장소의 페이지 틀 메뉴도 같이 바꿔 주세요 (위 'Lectern 메뉴').
+- equion 에서 릴리스를 발행하면 그 저장소의 Pages 워크플로가 최신 설치 파일로 소개·내려받기 페이지를 다시 만듭니다.
+- 페이지 틀은 equion 저장소의 `.github/pages/index.html` 이고, 블로그 메뉴를 직접 적어 둡니다. 블로그 메뉴를 바꾸면 lectern · equion 두 저장소의 틀 메뉴를 함께 바꿔 주세요.
+- 이 저장소에 `equion/` 폴더를 만들지 마세요 (주소가 겹칩니다).
