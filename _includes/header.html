@@ -8,6 +8,8 @@
       {%- assign href = s.menu_url | default: s.url %}
       <a href="{{ href | relative_url }}"{% if current_section == s.id %} aria-current="page"{% endif %}>{{ s.title }}</a>
       {%- endfor %}
+      {%- comment %} 분야가 아닌 도구 페이지. Lectern(/lectern/)은 위 분야 목록의 menu_url 로 들어갑니다. {% endcomment %}
+      <a href="{{ '/equion/' | relative_url }}"{% if page.url == '/equion/' %} aria-current="page"{% endif %}>Equion</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
     </nav>
   </div>
